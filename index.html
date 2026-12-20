@@ -1,22 +1,25 @@
 <!DOCTYPE html>
-<html lang="ru">
-<head>
+<html lang="ru"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Андрей, разработчик</title>
-<meta name="claude:search" content="Одностраничный сайт-визитка разработчика: сайты, Telegram-боты, автоматизация заявок и отчётов, веб-приложения и CRM, боты в Viber, оплата по IPS QR и счета для малого бизнеса в Сербии. Переключатель языков русский, сербский и английский. Жёлто-белая страница с иллюстрацией ноутбука, телефона с чатом и планшета с отчётом. Пакеты с ценами в евро по вкладкам, дополнения, поддержка, портфолио, этапы работы и контакты.">
-<meta name="description" content="Сайты, Telegram-боты, автоматизация и веб-приложения для малого бизнеса в Белграде.">
+<title>Сайты и Telegram-боты в Белграде | Андрей Орлов</title>
+<meta name="description" content="Разработка сайтов, Telegram-ботов и автоматизации для малого бизнеса в Белграде и по всей Сербии. Сайт от €250, бот от €150. Русский, сербский и английский.">
 <link rel="canonical" href="https://andreyorlov.com/">
+<link rel="alternate" hreflang="ru" href="https://andreyorlov.com/">
+<link rel="alternate" hreflang="sr" href="https://andreyorlov.com/sr/">
+<link rel="alternate" hreflang="en" href="https://andreyorlov.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://andreyorlov.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://andreyorlov.com/">
-<meta property="og:title" content="Андрей, разработчик">
-<meta property="og:description" content="Сайты, Telegram-боты, автоматизация и веб-приложения для малого бизнеса в Белграде.">
+<meta property="og:title" content="Сайты и Telegram-боты в Белграде | Андрей Орлов">
+<meta property="og:description" content="Разработка сайтов, Telegram-ботов и автоматизации для малого бизнеса в Белграде и по всей Сербии. Сайт от €250, бот от €150. Русский, сербский и английский.">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:locale:alternate" content="sr_RS">
 <meta property="og:locale:alternate" content="en_US">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Andrey Orlov PR","alternateName":"Андрей Орлов","description":"Разработка сайтов, Telegram-ботов и автоматизации для малого бизнеса в Белграде и по всей Сербии. Сайт от €250, бот от €150. Русский, сербский и английский.","url":"https://andreyorlov.com/","telephone":"+381653425336","address":{"@type":"PostalAddress","addressLocality":"Белград","addressCountry":"RS"},"areaServed":{"@type":"Country","name":"Сербия"},"knowsLanguage":["ru","sr","en"],"sameAs":["https://t.me/tarasula","https://github.com/tarasula","https://www.linkedin.com/in/andrey-orlov-dev/"],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Сайты и Telegram-боты в Белграде","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Сайт для бизнеса"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Telegram-бот"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Автоматизация рутины"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Веб-приложение и CRM"}}]}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday business: a craftsman's card for small shop owners, plain and confident
    IDEA a workbench label: one yellow slab holds the name of the job, the tools sit on the bench
@@ -41,9 +44,9 @@ nav.links{display:flex;gap:18px;flex-wrap:wrap}
 nav.links a{text-decoration:none;font-weight:500;font-size:15px}
 nav.links a:hover{text-decoration:underline}
 .lang{display:flex;border:1.5px solid var(--yink);border-radius:999px;overflow:hidden}
-.lang button{font:700 14px Manrope,sans-serif;border:0;background:transparent;color:var(--yink);padding:8px 13px;min-height:38px;cursor:pointer}
-.lang button[aria-pressed=true]{background:var(--yink);color:var(--y)}
-.lang button:focus-visible,.btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.lang a{font:700 14px Manrope,sans-serif;text-decoration:none;display:inline-flex;align-items:center;background:transparent;color:var(--yink);padding:8px 13px;min-height:38px}
+.lang a[aria-current=page]{background:var(--yink);color:var(--y)}
+.lang a:focus-visible,.btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .hero{background:var(--y);color:var(--yink)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
 h1{font-size:clamp(34px,4.6vw,54px);line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:0 0 18px;text-wrap:balance}
@@ -136,9 +139,9 @@ footer .wrap{display:flex;gap:10px 24px;flex-wrap:wrap;justify-content:space-bet
       <a href="#contact" data-t="navContact">Контакты</a>
     </nav>
     <div class="lang" role="group" aria-label="Language">
-      <button id="l-ru" data-l="ru" aria-pressed="true">RU</button>
-      <button id="l-sr" data-l="sr" aria-pressed="false">SR</button>
-      <button id="l-en" data-l="en" aria-pressed="false">EN</button>
+      <a id="l-ru" data-l="ru" href="/" hreflang="ru" lang="ru" aria-current="page">RU</a>
+      <a id="l-sr" data-l="sr" href="/sr/" hreflang="sr" lang="sr">SR</a>
+      <a id="l-en" data-l="en" href="/en/" hreflang="en" lang="en">EN</a>
     </div>
   </div>
 </header>
@@ -160,55 +163,55 @@ footer .wrap{display:flex;gap:10px 24px;flex-wrap:wrap;justify-content:space-bet
     </div>
     <svg class="scene" viewBox="0 0 600 440" role="img" aria-label="Laptop with a website, phone with a chat bot, clipboard with a report">
       <defs>
-        <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eef2f6"/></linearGradient>
-        <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a323c"/><stop offset="1" stop-color="#101418"/></linearGradient>
+        <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"></stop><stop offset="1" stop-color="#eef2f6"></stop></linearGradient>
+        <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a323c"></stop><stop offset="1" stop-color="#101418"></stop></linearGradient>
       </defs>
-      <ellipse cx="300" cy="412" rx="280" ry="20" fill="#101418" opacity=".14"/>
+      <ellipse cx="300" cy="412" rx="280" ry="20" fill="#101418" opacity=".14"></ellipse>
       <!-- report board -->
       <g transform="translate(14 150) rotate(-5 80 130)">
-        <rect x="0" y="12" width="160" height="236" rx="14" fill="#101418"/>
-        <rect x="10" y="24" width="140" height="214" rx="8" fill="#fff"/>
-        <rect x="52" y="0" width="56" height="26" rx="8" fill="#4a5562"/>
-        <rect x="24" y="40" width="80" height="9" rx="4" fill="#101418"/>
-        <rect x="24" y="56" width="56" height="6" rx="3" fill="#8a96a3"/>
-        <g fill="#ffd84a"><rect x="28" y="118" width="18" height="24"/><rect x="54" y="100" width="18" height="42"/><rect x="80" y="86" width="18" height="56"/></g>
-        <rect x="106" y="72" width="18" height="70" fill="#101418"/>
-        <rect x="22" y="142" width="110" height="2" fill="#101418"/>
-        <g stroke="#2e9d57" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M26 166 l5 5 l9 -10"/><path d="M26 190 l5 5 l9 -10"/><path d="M26 214 l5 5 l9 -10"/></g>
-        <g fill="#8a96a3"><rect x="48" y="163" width="80" height="6" rx="3"/><rect x="48" y="187" width="64" height="6" rx="3"/><rect x="48" y="211" width="72" height="6" rx="3"/></g>
+        <rect x="0" y="12" width="160" height="236" rx="14" fill="#101418"></rect>
+        <rect x="10" y="24" width="140" height="214" rx="8" fill="#fff"></rect>
+        <rect x="52" y="0" width="56" height="26" rx="8" fill="#4a5562"></rect>
+        <rect x="24" y="40" width="80" height="9" rx="4" fill="#101418"></rect>
+        <rect x="24" y="56" width="56" height="6" rx="3" fill="#8a96a3"></rect>
+        <g fill="#ffd84a"><rect x="28" y="118" width="18" height="24"></rect><rect x="54" y="100" width="18" height="42"></rect><rect x="80" y="86" width="18" height="56"></rect></g>
+        <rect x="106" y="72" width="18" height="70" fill="#101418"></rect>
+        <rect x="22" y="142" width="110" height="2" fill="#101418"></rect>
+        <g stroke="#2e9d57" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M26 166 l5 5 l9 -10"></path><path d="M26 190 l5 5 l9 -10"></path><path d="M26 214 l5 5 l9 -10"></path></g>
+        <g fill="#8a96a3"><rect x="48" y="163" width="80" height="6" rx="3"></rect><rect x="48" y="187" width="64" height="6" rx="3"></rect><rect x="48" y="211" width="72" height="6" rx="3"></rect></g>
       </g>
       <!-- laptop -->
       <g transform="translate(150 70)">
-        <rect x="20" y="0" width="330" height="214" rx="14" fill="url(#body)"/>
-        <rect x="32" y="12" width="306" height="190" rx="6" fill="url(#scr)"/>
-        <rect x="32" y="12" width="306" height="24" rx="6" fill="#ffd84a"/>
-        <rect x="44" y="20" width="44" height="8" rx="4" fill="#101418"/>
-        <g fill="#101418" opacity=".55"><rect x="230" y="21" width="22" height="6" rx="3"/><rect x="260" y="21" width="22" height="6" rx="3"/><rect x="290" y="21" width="34" height="6" rx="3"/></g>
-        <rect x="46" y="52" width="150" height="14" rx="4" fill="#101418"/>
-        <rect x="46" y="72" width="120" height="14" rx="4" fill="#101418"/>
-        <g fill="#8a96a3"><rect x="46" y="96" width="140" height="6" rx="3"/><rect x="46" y="108" width="120" height="6" rx="3"/></g>
-        <rect x="46" y="126" width="70" height="20" rx="6" fill="#101418"/>
-        <rect x="210" y="50" width="114" height="96" rx="8" fill="#ffd84a"/>
-        <circle cx="267" cy="92" r="24" fill="#fff" opacity=".8"/>
-        <path d="M243 146 l26-30 l18 18 l12-10 l25 22z" fill="#101418" opacity=".75"/>
-        <g fill="#e3e6ea"><rect x="46" y="160" width="86" height="30" rx="6"/><rect x="142" y="160" width="86" height="30" rx="6"/><rect x="238" y="160" width="86" height="30" rx="6"/></g>
-        <path d="M0 214 h370 l-14 22 h-342z" fill="#2a323c"/>
-        <rect x="150" y="214" width="70" height="7" rx="3" fill="#101418"/>
+        <rect x="20" y="0" width="330" height="214" rx="14" fill="url(#body)"></rect>
+        <rect x="32" y="12" width="306" height="190" rx="6" fill="url(#scr)"></rect>
+        <rect x="32" y="12" width="306" height="24" rx="6" fill="#ffd84a"></rect>
+        <rect x="44" y="20" width="44" height="8" rx="4" fill="#101418"></rect>
+        <g fill="#101418" opacity=".55"><rect x="230" y="21" width="22" height="6" rx="3"></rect><rect x="260" y="21" width="22" height="6" rx="3"></rect><rect x="290" y="21" width="34" height="6" rx="3"></rect></g>
+        <rect x="46" y="52" width="150" height="14" rx="4" fill="#101418"></rect>
+        <rect x="46" y="72" width="120" height="14" rx="4" fill="#101418"></rect>
+        <g fill="#8a96a3"><rect x="46" y="96" width="140" height="6" rx="3"></rect><rect x="46" y="108" width="120" height="6" rx="3"></rect></g>
+        <rect x="46" y="126" width="70" height="20" rx="6" fill="#101418"></rect>
+        <rect x="210" y="50" width="114" height="96" rx="8" fill="#ffd84a"></rect>
+        <circle cx="267" cy="92" r="24" fill="#fff" opacity=".8"></circle>
+        <path d="M243 146 l26-30 l18 18 l12-10 l25 22z" fill="#101418" opacity=".75"></path>
+        <g fill="#e3e6ea"><rect x="46" y="160" width="86" height="30" rx="6"></rect><rect x="142" y="160" width="86" height="30" rx="6"></rect><rect x="238" y="160" width="86" height="30" rx="6"></rect></g>
+        <path d="M0 214 h370 l-14 22 h-342z" fill="#2a323c"></path>
+        <rect x="150" y="214" width="70" height="7" rx="3" fill="#101418"></rect>
       </g>
       <!-- phone -->
       <g transform="translate(430 120)">
-        <rect x="0" y="0" width="150" height="292" rx="26" fill="#101418"/>
-        <rect x="8" y="8" width="134" height="276" rx="20" fill="#e7eef5"/>
-        <rect x="8" y="8" width="134" height="40" rx="20" fill="#2a9de0"/>
-        <rect x="8" y="30" width="134" height="18" fill="#2a9de0"/>
-        <circle cx="30" cy="30" r="10" fill="#fff"/>
-        <rect x="46" y="24" width="54" height="7" rx="3" fill="#fff"/>
-        <rect x="46" y="35" width="34" height="5" rx="2" fill="#fff" opacity=".7"/>
-        <g class="bub"><rect x="18" y="62" width="96" height="40" rx="12" fill="#fff"/><rect x="28" y="72" width="70" height="6" rx="3" fill="#8a96a3"/><rect x="28" y="84" width="50" height="6" rx="3" fill="#8a96a3"/></g>
-        <g class="bub b2"><rect x="18" y="112" width="114" height="34" rx="9" fill="#fff"/><rect x="24" y="118" width="50" height="22" rx="6" fill="#2a9de0" opacity=".18"/><rect x="78" y="118" width="48" height="22" rx="6" fill="#2a9de0" opacity=".18"/><rect x="32" y="126" width="34" height="6" rx="3" fill="#1f7fc0"/><rect x="86" y="126" width="32" height="6" rx="3" fill="#1f7fc0"/></g>
-        <g class="bub b3"><rect x="50" y="158" width="82" height="34" rx="12" fill="#d4f0c4"/><rect x="60" y="168" width="52" height="6" rx="3" fill="#4d7a3a"/><path d="M114 180 l4 4 l8-9" stroke="#4d7a3a" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
-        <rect x="18" y="244" width="114" height="28" rx="14" fill="#fff"/>
-        <circle cx="118" cy="258" r="9" fill="#2a9de0"/>
+        <rect x="0" y="0" width="150" height="292" rx="26" fill="#101418"></rect>
+        <rect x="8" y="8" width="134" height="276" rx="20" fill="#e7eef5"></rect>
+        <rect x="8" y="8" width="134" height="40" rx="20" fill="#2a9de0"></rect>
+        <rect x="8" y="30" width="134" height="18" fill="#2a9de0"></rect>
+        <circle cx="30" cy="30" r="10" fill="#fff"></circle>
+        <rect x="46" y="24" width="54" height="7" rx="3" fill="#fff"></rect>
+        <rect x="46" y="35" width="34" height="5" rx="2" fill="#fff" opacity=".7"></rect>
+        <g class="bub"><rect x="18" y="62" width="96" height="40" rx="12" fill="#fff"></rect><rect x="28" y="72" width="70" height="6" rx="3" fill="#8a96a3"></rect><rect x="28" y="84" width="50" height="6" rx="3" fill="#8a96a3"></rect></g>
+        <g class="bub b2"><rect x="18" y="112" width="114" height="34" rx="9" fill="#fff"></rect><rect x="24" y="118" width="50" height="22" rx="6" fill="#2a9de0" opacity=".18"></rect><rect x="78" y="118" width="48" height="22" rx="6" fill="#2a9de0" opacity=".18"></rect><rect x="32" y="126" width="34" height="6" rx="3" fill="#1f7fc0"></rect><rect x="86" y="126" width="32" height="6" rx="3" fill="#1f7fc0"></rect></g>
+        <g class="bub b3"><rect x="50" y="158" width="82" height="34" rx="12" fill="#d4f0c4"></rect><rect x="60" y="168" width="52" height="6" rx="3" fill="#4d7a3a"></rect><path d="M114 180 l4 4 l8-9" stroke="#4d7a3a" stroke-width="2.5" fill="none" stroke-linecap="round"></path></g>
+        <rect x="18" y="244" width="114" height="28" rx="14" fill="#fff"></rect>
+        <circle cx="118" cy="258" r="9" fill="#2a9de0"></circle>
       </g>
     </svg>
   </div>
@@ -218,8 +221,8 @@ footer .wrap{display:flex;gap:10px 24px;flex-wrap:wrap;justify-content:space-bet
   <div class="wrap">
     <h2 data-t="sH">Чем могу помочь</h2>
     <p class="sub" data-t="sSub">Беру задачу целиком: от идеи и макета до запуска и поддержки. Код пишу сам, без посредников.</p>
-    <ul class="who" id="who"></ul>
-    <div class="grid" id="svc"></div>
+    <ul class="who" id="who"><li>Салоны красоты и мастера</li><li>Репетиторы и школы</li><li>Кафе и доставка еды</li><li>Магазины в Instagram</li><li>Услуги на дому и ремонт</li><li>Те, кто только открыл ИП</li></ul>
+    <div class="grid" id="svc"><article class="svc"><svg viewBox="0 0 46 46"><rect x="3" y="7" width="40" height="30" rx="5" fill="#ffd84a"></rect><rect x="3" y="7" width="40" height="8" rx="4" fill="#101418"></rect><rect x="9" y="20" width="18" height="4" rx="2" fill="#101418"></rect><rect x="9" y="27" width="12" height="4" rx="2" fill="#101418"></rect><rect x="29" y="19" width="9" height="12" rx="2" fill="#fff"></rect></svg><h3>Сайт для бизнеса</h3><p>Визитка, лендинг или сайт с каталогом. Быстрый, удобный с телефона и заметный в поиске Google.</p><ul><li>Версии на нескольких языках</li><li>Форма заявки, карта, ссылки на Instagram и Telegram</li><li>Свой домен и хостинг</li></ul></article><article class="svc"><svg viewBox="0 0 46 46"><circle cx="23" cy="23" r="20" fill="#2a9de0"></circle><path d="M12 22 l20-8 l-4 18 l-6-5 l-3 4 v-6z" fill="#fff"></path></svg><h3>Telegram-бот</h3><p>Бот, который сам принимает записи, заказы и вопросы клиентов, пока вы работаете.</p><ul><li>Онлайн-запись и напоминания</li><li>Приём заказов и оплаты</li><li>Уведомления вам в Telegram</li></ul></article><article class="svc"><svg viewBox="0 0 46 46"><rect x="3" y="5" width="16" height="14" rx="4" fill="#2a9de0"></rect><rect x="3" y="27" width="16" height="14" rx="4" fill="#ffd84a"></rect><rect x="27" y="14" width="16" height="18" rx="4" fill="#101418"></rect><path d="M19 12 h4 v11 h4 M19 34 h4 v-11" stroke="#101418" stroke-width="2.5" fill="none"></path><path d="M31 23 l3 3 l6 -6" stroke="#ffd84a" stroke-width="2.5" fill="none" stroke-linecap="round"></path></svg><h3>Автоматизация рутины</h3><p>Заявки с сайта, Instagram и Telegram попадают в одно место, клиенты сами получают напоминания, а вы видите итоги дня.</p><ul><li>Все заявки в одной таблице</li><li>Напоминания клиентам о записи</li><li>Отчёт о записях и продажах в Telegram</li></ul></article><article class="svc"><svg viewBox="0 0 46 46"><rect x="12" y="3" width="22" height="40" rx="5" fill="#101418"></rect><rect x="15" y="8" width="16" height="28" rx="2" fill="#ffd84a"></rect><rect x="18" y="12" width="10" height="4" rx="2" fill="#101418"></rect><rect x="18" y="20" width="10" height="10" rx="2" fill="#fff"></rect></svg><h3>Веб-приложение и CRM</h3><p>База клиентов, история заказов, личный кабинет или удобный инструмент для команды вместо таблиц.</p><ul><li>Работает на телефоне и компьютере</li><li>Доступы для сотрудников</li><li>Связь с Google Таблицами и Telegram</li></ul></article></div>
   </div>
 </section>
 
@@ -227,21 +230,21 @@ footer .wrap{display:flex;gap:10px 24px;flex-wrap:wrap;justify-content:space-bet
   <div class="wrap">
     <h2 data-t="xH">Полезные дополнения для бизнеса в Сербии</h2>
     <p class="sub" data-t="xSub">То, что экономит время и деньги именно здесь. Можно добавить к любому проекту или заказать отдельно.</p>
-    <div class="extras" id="extralist"></div>
+    <div class="extras" id="extralist"><div class="ex"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#7360f2"></rect><path d="M13 12 q-2 3 2 9 q5 7 10 8 q3 0 3-2 l-3-3 q-2 1-3 0 q-4-3-5-6 q0-2 1-3 l-3-3z" fill="#fff"></path></svg><b>Боты и рассылки в Viber</b><span>Сербы чаще пишут в Viber, русскоязычные клиенты в Telegram. Подключу оба, заявки придут вам в одно место.</span></div><div class="ex"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#101418"></rect><g fill="#ffd84a"><rect x="8" y="8" width="10" height="10"></rect><rect x="22" y="8" width="10" height="10"></rect><rect x="8" y="22" width="10" height="10"></rect><rect x="22" y="22" width="4" height="4"></rect><rect x="28" y="28" width="4" height="4"></rect><rect x="28" y="22" width="4" height="4"></rect><rect x="22" y="28" width="4" height="4"></rect></g><g fill="#101418"><rect x="11" y="11" width="4" height="4"></rect><rect x="25" y="11" width="4" height="4"></rect><rect x="11" y="25" width="4" height="4"></rect></g></svg><b>Оплата по IPS QR-коду</b><span>Клиент сканирует код в приложении своего банка, деньги приходят сразу. Без терминала и комиссий за карты.</span></div><div class="ex"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#e3e6ea"></rect><rect x="11" y="7" width="18" height="26" rx="2" fill="#fff" stroke="#101418" stroke-width="2"></rect><rect x="15" y="12" width="10" height="2" fill="#101418"></rect><rect x="15" y="17" width="8" height="2" fill="#8a96a3"></rect><rect x="19" y="23" width="7" height="7" fill="#101418"></rect></svg><b>Счета в один клик</b><span>Счёт или профактура на сербском с QR-кодом для оплаты, в PDF, сразу клиенту в Viber или на почту.</span></div><div class="ex"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#0c4da2"></rect><rect x="11" y="8" width="18" height="24" rx="2" fill="#fff"></rect><path d="M15 21 l4 4 l7-8" stroke="#0c4da2" stroke-width="2.5" fill="none" stroke-linecap="round"></path></svg><b>Связь с eFaktura (SEF)</b><span>Счета уходят в государственную систему электронных счетов прямо из вашей программы, без ручного ввода.</span></div><div class="ex"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#d9efe0"></rect><path d="M20 32 q-9-10-9-16 a9 9 0 0 1 18 0 q0 6-9 16z" fill="#e2483d"></path><circle cx="20" cy="16" r="3.5" fill="#fff"></circle></svg><b>Google Карты и поиск</b><span>Профиль компании, отзывы и страницы сайта под запросы вроде «manikir Novi Beograd» или «маникюр Белград».</span></div><div class="ex"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#ffd84a"></rect><circle cx="20" cy="20" r="11" fill="none" stroke="#101418" stroke-width="2"></circle><ellipse cx="20" cy="20" rx="5" ry="11" fill="none" stroke="#101418" stroke-width="2"></ellipse><path d="M9 20 h22" stroke="#101418" stroke-width="2"></path></svg><b>Сайт на трёх языках</b><span>Русский, сербский латиницей и английский. Клиент сам выбирает язык, поиск видит все версии.</span></div><div class="ex"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#101418"></rect><path d="M20 8 l3 9 l9 3 l-9 3 l-3 9 l-3-9 l-9-3 l9-3z" fill="#ffd84a"></path></svg><b>AI-помощник для клиентов</b><span>Отвечает на частые вопросы о ценах, адресе и времени работы круглые сутки, а сложное передаёт вам.</span></div><div class="ex"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#fff1c2"></rect><path d="M20 8 l3.5 7.5 l8 1 l-6 5.5 l1.5 8 l-7-4 l-7 4 l1.5-8 l-6-5.5 l8-1z" fill="#f2a900"></path></svg><b>Повторные визиты и отзывы</b><span>Бот через нужное время предлагает записаться снова и просит оставить отзыв в Google.</span></div><div class="ex"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#2a9de0"></rect><path d="M9 11 h4 l3 13 h12 l3-9 h-17" stroke="#fff" stroke-width="2.5" fill="none" stroke-linejoin="round"></path><circle cx="17" cy="29" r="2" fill="#fff"></circle><circle cx="26" cy="29" r="2" fill="#fff"></circle></svg><b>Каталог с заказом</b><span>Витрина товаров или меню с корзиной. Заказ приходит в Telegram или Viber, оплата по QR или при получении.</span></div></div>
   </div>
 </section>
 
 <section class="band" id="prices">
   <div class="wrap">
     <h2 data-p="h">Пакеты и цены</h2>
-    <p class="sub" data-p="sub"></p>
-    <div class="tabs" role="tablist" id="ptabs"></div>
-    <div class="pk" id="pk"></div>
+    <p class="sub" data-p="sub">Цены в евро за проект. Точную сумму назову после короткого разговора о задаче.</p>
+    <div class="tabs" role="tablist" id="ptabs"><button role="tab" id="pt0" aria-selected="true" data-i="0">Сайт</button><button role="tab" id="pt1" aria-selected="false" data-i="1">Telegram-бот</button><button role="tab" id="pt2" aria-selected="false" data-i="2">Автоматизация</button><button role="tab" id="pt3" aria-selected="false" data-i="3">Приложение и CRM</button></div>
+    <div class="pk" id="pk"><article class="pkc"><h3>Старт</h3><div class="pr">€250</div><p>Визитка или лендинг на одном языке: услуги, цены, фото, форма заявки с уведомлением в Telegram, карта, соцсети, домен и SSL.</p><div class="tm">Срок: 5–7 дней</div></article><article class="pkc mid"><h3>Бизнес</h3><div class="pr">€490</div><p>До 6 страниц на 2–3 языках, базовое SEO под Google, профиль в Google Картах, галерея и прайс, статистика посещений.</p><div class="tm">Срок: 2–3 недели</div></article><article class="pkc"><h3>Каталог</h3><div class="pr">€850</div><p>Всё из «Бизнес» и каталог или меню до 100 позиций с корзиной. Заказ приходит в Telegram или Viber, оплата по IPS QR или при получении, админка для цен и товаров.</p><div class="tm">Срок: 3–5 недель</div></article></div>
     <div class="pl2">
-      <div><h3 data-p="addH"></h3><ul class="rows" id="padd"></ul></div>
-      <div><h3 data-p="supH"></h3><ul class="rows" id="psup"></ul></div>
+      <div><h3 data-p="addH">Дополнения к любому проекту</h3><ul class="rows" id="padd"><li><div>Ещё один язык сайта</div><b>€70</b></li><li><div>Профиль в Google Картах и отзывы</div><b>€70</b></li><li><div>Бот в Viber вдобавок к Telegram</div><b>€170</b></li><li><div>IPS QR-код на счёте или странице</div><b>€90</b></li><li><div>Свой IPS QR-код на каждый заказ</div><b>€170</b></li><li><div>Счета и профактуры с QR в PDF</div><b>€130</b></li><li><div>Связь с eFaktura (SEF)</div><b>от €250</b></li><li><div>AI-помощник для частых вопросов</div><b>€200</b></li><li><div>Повторные визиты и просьба об отзыве</div><b>€130</b></li><li><div>Доработки вне пакета</div><b>€30 в час</b></li></ul></div>
+      <div><h3 data-p="supH">Поддержка после запуска, по желанию</h3><ul class="rows" id="psup"><li><div>Базовая<span>Слежу за доменом, хостингом и ботом, резервные копии, обновления, до 1 часа правок.</span></div><b>€25 в месяц</b></li><li><div>Стандарт<span>До 3 часов правок, ответ в течение рабочего дня, небольшие улучшения.</span></div><b>€49 в месяц</b></li><li><div>Рост<span>До 6 часов, отчёт по посещениям и заявкам раз в месяц, работа над поиском Google.</span></div><b>€89 в месяц</b></li></ul></div>
     </div>
-    <p class="fine" data-p="fine"></p>
+    <p class="fine" data-p="fine">Оплата: 50% до старта и 50% после запуска. Для проектов от €1 000: 40% до старта, 40% после первой версии, 20% после запуска. Домен и хостинг оформляются на вас и оплачиваются отдельно, обычно €15–50 в год. Сервис ИИ для AI-помощника оплачивается отдельно, обычно несколько евро в месяц. Почасовая ставка для больших проектов €30.</p>
   </div>
 </section>
 
@@ -250,12 +253,12 @@ footer .wrap{display:flex;gap:10px 24px;flex-wrap:wrap;justify-content:space-bet
     <div>
       <h2 data-t="pH">Как мы работаем</h2>
       <p class="sub" data-t="pSub">Без долгих переписок и технических слов.</p>
-      <ol class="steps" id="steps"></ol>
+      <ol class="steps" id="steps"><li><b>Знакомство</b><span>Созваниваемся или встречаемся, вы рассказываете о бизнесе и задаче.</span></li><li><b>Предложение</b><span>Описываю решение, сроки и стоимость. Всё понятно до старта.</span></li><li><b>Первая версия</b><span>Показываю рабочий результат как можно раньше, правим вместе.</span></li><li><b>Запуск</b><span>Выкладываю, подключаю домен, учу пользоваться.</span></li><li><b>Поддержка</b><span>Остаюсь на связи: доработки, вопросы, новые идеи.</span></li></ol>
     </div>
     <div>
       <h2 data-t="wH">Почему со мной удобно</h2>
       <p class="sub" data-t="wSub">Опыт большой разработки, отношение как к своему проекту.</p>
-      <ul class="why" id="why"></ul>
+      <ul class="why" id="why"><li><b>12 лет в разработке</b><span>Строил серверные системы для банков и международных IT-компаний. Ваш проект будет сделан так же надёжно.</span></li><li><b>Делаю сам, от начала до конца</b><span>Вы общаетесь напрямую с тем, кто пишет код. Ничего не теряется по дороге.</span></li><li><b>Понятно и по-человечески</b><span>Объясню простыми словами, что делаю и зачем. Говорю по-русски и по-английски.</span></li><li><b>Живу в Белграде</b><span>Знаю, как здесь ищут услуги, и могу встретиться лично.</span></li></ul>
     </div>
   </div>
 </section>
@@ -264,7 +267,7 @@ footer .wrap{display:flex;gap:10px 24px;flex-wrap:wrap;justify-content:space-bet
   <div class="wrap">
     <h2 data-t="oH">Что я уже сделал</h2>
     <p class="sub" data-t="oSub">Несколько своих проектов. Можно открыть и посмотреть вживую.</p>
-    <div class="works" id="worklist"></div>
+    <div class="works" id="worklist"><article class="work"><div class="thumb"><svg viewBox="0 0 300 130" preserveAspectRatio="xMidYMid slice"><rect width="300" height="130" fill="#f3e6ea"></rect><rect x="40" y="18" width="220" height="112" rx="8" fill="#fff"></rect><rect x="40" y="18" width="220" height="16" rx="6" fill="#2b2024"></rect><rect x="56" y="48" width="90" height="10" rx="4" fill="#2b2024"></rect><rect x="56" y="64" width="70" height="6" rx="3" fill="#b89aa3"></rect><rect x="56" y="80" width="54" height="16" rx="5" fill="#c46b85"></rect><circle cx="210" cy="80" r="30" fill="#e8c3cf"></circle><path d="M196 62 q14 -10 28 0 q-6 40 -14 46 q-8 -6 -14 -46z" fill="#7a4b3a"></path></svg></div><div class="in"><h3>Сайт салона наращивания волос</h3><p>Сайт для мастера в Белграде: услуги, фото работ, контакты. Версии на сербском и русском, настройка поиска Google.</p><a class="go" href="https://butique-hair.com" target="_blank" rel="noopener">Открыть сайт: butique-hair.com</a><div class="tag">Сайт · SEO</div></div></article><article class="work"><div class="thumb"><svg viewBox="0 0 300 130" preserveAspectRatio="xMidYMid slice"><rect width="300" height="130" fill="#e2f1fb"></rect><rect x="110" y="10" width="80" height="140" rx="14" fill="#101418"></rect><rect x="115" y="16" width="70" height="130" rx="10" fill="#fff"></rect><rect x="115" y="16" width="70" height="18" rx="8" fill="#2a9de0"></rect><rect x="121" y="42" width="50" height="16" rx="6" fill="#e7eef5"></rect><g fill="#2a9de0" opacity=".25"><rect x="121" y="64" width="26" height="14" rx="4"></rect><rect x="151" y="64" width="26" height="14" rx="4"></rect><rect x="121" y="82" width="26" height="14" rx="4"></rect><rect x="151" y="82" width="26" height="14" rx="4"></rect></g><rect x="141" y="102" width="38" height="14" rx="6" fill="#d4f0c4"></rect></svg></div><div class="in"><h3>Бот записи для салонов красоты</h3><p>Telegram-бот для записи к мастерам маникюра и парикмахерам: выбор услуги, даты и времени, напоминания.</p><div class="tag">Telegram-бот</div></div></article><article class="work"><div class="thumb"><svg viewBox="0 0 300 130" preserveAspectRatio="xMidYMid slice"><rect width="300" height="130" fill="#e9eef4"></rect><rect x="30" y="16" width="70" height="114" fill="#fff"></rect><g fill="#d5dde6"><circle cx="46" cy="34" r="8"></circle><circle cx="46" cy="58" r="8"></circle><circle cx="46" cy="82" r="8"></circle></g><g fill="#c3ccd6"><rect x="58" y="30" width="34" height="6" rx="3"></rect><rect x="58" y="54" width="28" height="6" rx="3"></rect><rect x="58" y="78" width="32" height="6" rx="3"></rect></g><rect x="100" y="16" width="170" height="114" fill="#f6f8fa"></rect><rect x="112" y="30" width="80" height="18" rx="8" fill="#fff"></rect><rect x="176" y="56" width="82" height="18" rx="8" fill="#2a9de0"></rect><rect x="112" y="82" width="64" height="18" rx="8" fill="#fff"></rect></svg></div><div class="in"><h3>Мессенджер в стиле Telegram</h3><p>Веб-мессенджер с чатами, каналами и голосовыми сообщениями на облачной базе данных.</p><a class="go" href="https://tarasula.github.io/messanger/" target="_blank" rel="noopener">Открыть сайт: tarasula.github.io/messanger</a><div class="tag">Веб-приложение</div></div></article><article class="work"><div class="thumb"><svg viewBox="0 0 300 130" preserveAspectRatio="xMidYMid slice"><rect width="300" height="130" fill="#fff6d1"></rect><g><rect x="30" y="30" width="80" height="80" rx="6" fill="#fff" stroke="#e3d9a8"></rect><rect x="110" y="20" width="80" height="90" rx="6" fill="#fff" stroke="#e3d9a8"></rect><rect x="190" y="30" width="80" height="80" rx="6" fill="#fff" stroke="#e3d9a8"></rect></g><rect x="110" y="20" width="80" height="14" rx="5" fill="#ffd84a"></rect><g fill="#101418"><rect x="120" y="44" width="50" height="7" rx="3"></rect><rect x="40" y="44" width="40" height="6" rx="3" opacity=".4"></rect><rect x="200" y="44" width="40" height="6" rx="3" opacity=".4"></rect></g><rect x="120" y="58" width="60" height="30" rx="4" fill="#ffd84a" opacity=".6"></rect></svg></div><div class="in"><h3>Генератор демо-сайтов</h3><p>Система, которая по данным о бизнесе собирает готовый демо-сайт.</p><div class="tag">Автоматизация</div></div></article><article class="work"><div class="thumb"><svg viewBox="0 0 300 130" preserveAspectRatio="xMidYMid slice"><rect width="300" height="130" fill="#26301f"></rect><rect y="96" width="300" height="34" fill="#3b4a2c"></rect><g fill="#d9cf8a" opacity=".85"><rect x="20" y="20" width="60" height="76"></rect><rect x="120" y="20" width="60" height="76"></rect><rect x="220" y="20" width="60" height="76"></rect></g><g fill="#26301f" opacity=".6"><rect x="26" y="26" width="48" height="64"></rect><rect x="126" y="26" width="48" height="64"></rect><rect x="226" y="26" width="48" height="64"></rect></g><circle cx="150" cy="84" r="16" fill="#3a2a22"></circle><circle cx="144" cy="80" r="3" fill="#ffd84a"></circle><circle cx="156" cy="80" r="3" fill="#ffd84a"></circle></svg></div><div class="in"><h3>Арена 3D</h3><p>Королевская битва на 100 игроков прямо в браузере: прыжок с автобуса, оружие, машины. Работает на компьютере и телефоне.</p><a class="go" href="https://tarasula.github.io/arena-3d/" target="_blank" rel="noopener">Открыть сайт: tarasula.github.io/arena-3d</a><div class="tag">Игра · 3D</div></div></article></div>
   </div>
 </section>
 
@@ -274,7 +277,7 @@ footer .wrap{display:flex;gap:10px 24px;flex-wrap:wrap;justify-content:space-bet
       <h2 data-t="cH">Расскажите о задаче</h2>
       <p data-t="cSub">Напишите пару строк о бизнесе и о том, что нужно. Отвечу и предложу решение и сроки.</p>
     </div>
-    <div class="clist" id="clist"></div>
+    <div class="clist" id="clist"><a class="btn main" href="https://t.me/tarasula" target="_blank" rel="noopener"><span>Telegram</span><small>@tarasula</small></a><a class="btn main" href="tel:+381653425336"><span>Телефон</span><small>+381 65 342 5336</small></a><a class="btn ghost" href="https://github.com/tarasula" target="_blank" rel="noopener"><span>GitHub</span><small>github.com/tarasula</small></a></div>
   </div>
 </section>
 
@@ -430,7 +433,6 @@ const render=l=>{
  const t=T[l];
  document.documentElement.lang=l;
  document.querySelectorAll('[data-t]').forEach(e=>{const v=t[e.dataset.t];if(v!=null)e.textContent=v});
- document.title=t.name+(l==='en'?', developer':l==='sr'?', programer':', разработчик');
  document.getElementById('svc').innerHTML=t.svc.map(([i,h,p,li])=>`<article class="svc">${ICON[i]}<h3>${esc(h)}</h3><p>${esc(p)}</p><ul>${li.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></article>`).join('');
  document.getElementById('who').innerHTML=t.who.map(x=>`<li>${esc(x)}</li>`).join('');
  document.getElementById('extralist').innerHTML=t.ex.map(([i,h,p])=>`<div class="ex">${XI[i]}<b>${esc(h)}</b><span>${esc(p)}</span></div>`).join('');
@@ -439,16 +441,14 @@ const render=l=>{
  document.getElementById('worklist').innerHTML=t.works.map(([th,h,p,tag,url,label])=>`<article class="work"><div class="thumb">${TH[th]}</div><div class="in"><h3>${esc(h)}</h3><p>${esc(p)}</p>${url?`<a class="go" href="${esc(url)}" target="_blank" rel="noopener">${esc(t.open)}: ${esc(label)}</a>`:''}<div class="tag">${esc(tag)}</div></div></article>`).join('');
  const hasDirect=CONTACTS.some(c=>c.k!=='GitHub');
  document.getElementById('clist').innerHTML=CONTACTS.map(c=>`<a class="btn ${c.k==='GitHub'&&hasDirect?'ghost':'main'}" href="${esc(c.h)}"${c.k==='Tel'?'':' target="_blank" rel="noopener"'}><span>${esc(c.k==='Tel'?t.tel:c.k)}</span><small>${esc(c.v)}</small></a>`).join('')+(hasDirect?'':`<div class="note">${esc(t.cNote)}</div>`);
- document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
- try{localStorage.setItem('lang',l)}catch(e){}
+ document.querySelectorAll('.lang a').forEach(b=>{if(b.dataset.l===l)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
 };
 
-document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>render(b.dataset.l)));
 
-let start='ru';
-try{const s=localStorage.getItem('lang');if(s&&T[s])start=s;else{const n=(navigator.language||'').slice(0,2);if(['sr','hr','bs','sh'].includes(n))start='sr';else if(n==='en')start='en'}}catch(e){}
+const start=T[document.documentElement.lang]?document.documentElement.lang:'ru';
 render(start);
 }
 </script>
-</body>
-</html>
+
+
+</body></html>

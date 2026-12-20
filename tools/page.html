@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="{{LANG}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--HEAD-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday business: a craftsman's card for small shop owners, plain and confident
+   IDEA a workbench label: one yellow slab holds the name of the job, the tools sit on the bench
+   PICTURE laptop with a site, phone with a bot chat, a clipboard with a report: the services as objects
+   COLOUR white ground, ink #101418, yellow #ffd84a slab, slate #4a5562 support, Telegram blue #2a9de0 as one accent
+   TYPE Manrope 800 display + Manrope 400/500 text
+   LAYOUT laptop: yellow band with title left and scene right, services grid of four below; phone: title, scene, buttons, stacked cards */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#4a5562,#a9b3bf);--line:light-dark(#e3e6ea,#283039);--card:light-dark(#f5f6f8,#171d24);--y:#ffd84a;--yink:#101418;--blue:light-dark(#1f7fc0,#5bb6f0)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+header.top{position:sticky;top:0;z-index:5;background:var(--y);color:var(--yink);padding:12px max(5vw,16px);border-bottom:1px solid rgba(16,20,24,.12)}
+.top .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:18px;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px}
+.mark{width:30px;height:30px;border-radius:8px;background:var(--yink);color:var(--y);display:grid;place-items:center;font-size:15px}
+nav.links{display:flex;gap:18px;flex-wrap:wrap}
+nav.links a{text-decoration:none;font-weight:500;font-size:15px}
+nav.links a:hover{text-decoration:underline}
+.lang{display:flex;border:1.5px solid var(--yink);border-radius:999px;overflow:hidden}
+.lang a{font:700 14px Manrope,sans-serif;text-decoration:none;display:inline-flex;align-items:center;background:transparent;color:var(--yink);padding:8px 13px;min-height:38px}
+.lang a[aria-current=page]{background:var(--yink);color:var(--y)}
+.lang a:focus-visible,.btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.hero{background:var(--y);color:var(--yink)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+h1{font-size:clamp(34px,4.6vw,54px);line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:0 0 18px;text-wrap:balance}
+.lead{font-size:18px;max-width:34em;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;font:700 16px Manrope,sans-serif;text-decoration:none;cursor:pointer;border:2px solid var(--yink)}
+.btn.main{background:var(--yink);color:var(--y)}
+.btn.ghost{background:transparent;color:var(--yink)}
+.btn:hover{transform:translateY(-1px)}
+.facts{display:flex;gap:10px 26px;flex-wrap:wrap;margin-top:28px;font-size:15px}
+.facts b{font-size:22px;display:block;line-height:1.1}
+.scene{width:100%;height:auto;display:block}
+h2{font-size:clamp(28px,3.2vw,38px);line-height:1.1;letter-spacing:-.02em;margin:0 0 10px;font-weight:800;text-wrap:balance}
+.sub{color:var(--mute);margin:0 0 30px;max-width:40em;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.svc svg{width:46px;height:46px}
+.svc h3{font-size:20px;margin:4px 0 0;line-height:1.2}
+.svc p{margin:0;color:var(--mute)}
+.svc ul{margin:4px 0 0;padding-left:18px}
+.svc li{margin:3px 0}
+.who{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;padding:0;list-style:none}
+.who li{border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:500;font-size:15px}
+.extras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ex{display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 14px;padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--bg)}
+.ex svg{width:40px;height:40px;grid-row:span 2}
+.ex b{font-size:17px;line-height:1.25}
+.ex span{color:var(--mute);font-size:15px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.tabs button{font:700 15px Manrope,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pkc{border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.pkc.mid{border:2px solid var(--ink)}
+.pkc h3{margin:0;font-size:20px}
+.pkc .pr{font-size:30px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;line-height:1.1}
+.pkc p{margin:0;color:var(--mute);flex:1}
+.pkc .tm{font-size:14px;color:var(--mute);white-space:nowrap}
+.pl2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:36px}
+.pl2 h3{font-size:20px;margin:0 0 10px}
+.rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.rows li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
+.rows li b{white-space:nowrap}
+.rows li div span{display:block;color:var(--mute);font-size:14px}
+.fine{color:var(--mute);font-size:14px;margin:24px 0 0;max-width:70em}
+@media(max-width:900px){.pk,.pl2{grid-template-columns:minmax(0,1fr)}}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.steps{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.steps li{display:grid;grid-template-columns:9em minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.steps b{font-size:17px}
+.steps span{color:var(--mute)}
+.why{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.why li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.why b{display:block;font-size:17px;margin-bottom:2px}
+.why span{color:var(--mute)}
+.works{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.work{border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
+.thumb{height:130px;background:var(--card);border-bottom:1px solid var(--line);display:block}
+.thumb svg{width:100%;height:100%;display:block}
+.work .in{padding:18px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.work h3{margin:0;font-size:18px}
+.work p{margin:0;color:var(--mute)}
+.tag{font-size:13px;color:var(--mute);margin-top:auto;padding-top:8px}
+.work a.go{font-weight:700;color:var(--blue);text-decoration:none}
+.contact{background:var(--y);color:var(--yink)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.contact p{font-size:18px;margin:0}
+.clist{display:flex;flex-direction:column;gap:12px}
+.clist .btn{justify-content:space-between;width:100%}
+.clist small{font-weight:500;opacity:.8;overflow-wrap:anywhere}
+.note{font-size:14px;background:rgba(16,20,24,.08);border-radius:12px;padding:14px 16px}
+footer{padding:22px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;gap:10px 24px;flex-wrap:wrap;justify-content:space-between}
+@media(max-width:1000px){.grid,.extras{grid-template-columns:repeat(2,minmax(0,1fr))}.works{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.hero .wrap,.split,.contact .wrap{grid-template-columns:minmax(0,1fr)}nav.links{display:none}}
+@media(max-width:600px){.grid,.works,.extras{grid-template-columns:minmax(0,1fr)}.steps li{grid-template-columns:minmax(0,1fr);gap:2px}.lead{font-size:17px}.btn{flex:1 1 auto}}
+@media(prefers-reduced-motion:no-preference){.bub{animation:pop .5s ease-out both}.bub.b2{animation-delay:.5s}.bub.b3{animation-delay:1s}@keyframes pop{from{opacity:0;transform:translateY(8px)}}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="mark" aria-hidden="true">A</span><span data-t="name">Андрей</span></a>
+    <nav class="links" aria-label="menu">
+      <a href="#services" data-t="navServices">Услуги</a>
+      <a href="#extras" data-t="navExtras">Фишки</a>
+      <a href="#prices" data-p="nav">Цены</a>
+      <a href="#works" data-t="navWorks">Работы</a>
+      <a href="#contact" data-t="navContact">Контакты</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <a id="l-ru" data-l="ru" href="/" hreflang="ru" lang="ru">RU</a>
+      <a id="l-sr" data-l="sr" href="/sr/" hreflang="sr" lang="sr">SR</a>
+      <a id="l-en" data-l="en" href="/en/" hreflang="en" lang="en">EN</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero band" id="top">
+  <div class="wrap">
+    <div>
+      <h1 data-t="h1">Сайты, Telegram-боты и автоматизация для вашего бизнеса</h1>
+      <p class="lead" data-t="lead">Я программист с 12 годами опыта. Делаю сайты и ботов для записи и заказов, автоматизирую заявки и отчёты, чтобы у вас оставалось больше времени на клиентов. Для небольших компаний в Белграде и не только.</p>
+      <div class="cta">
+        <a class="btn main" href="#contact" data-t="ctaMain">Обсудить задачу</a>
+        <a class="btn ghost" href="#works" data-t="ctaWorks">Посмотреть работы</a>
+      </div>
+      <div class="facts">
+        <div><b data-t="f1n">12 лет</b><span data-t="f1">в разработке</span></div>
+        <div><b data-t="f2n">RU · EN</b><span data-t="f2">общаемся на вашем языке</span></div>
+        <div><b data-t="f3n">Белград</b><span data-t="f3">можно встретиться</span></div>
+      </div>
+    </div>
+    <svg class="scene" viewBox="0 0 600 440" role="img" aria-label="Laptop with a website, phone with a chat bot, clipboard with a report">
+      <defs>
+        <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eef2f6"/></linearGradient>
+        <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a323c"/><stop offset="1" stop-color="#101418"/></linearGradient>
+      </defs>
+      <ellipse cx="300" cy="412" rx="280" ry="20" fill="#101418" opacity=".14"/>
+      <!-- report board -->
+      <g transform="translate(14 150) rotate(-5 80 130)">
+        <rect x="0" y="12" width="160" height="236" rx="14" fill="#101418"/>
+        <rect x="10" y="24" width="140" height="214" rx="8" fill="#fff"/>
+        <rect x="52" y="0" width="56" height="26" rx="8" fill="#4a5562"/>
+        <rect x="24" y="40" width="80" height="9" rx="4" fill="#101418"/>
+        <rect x="24" y="56" width="56" height="6" rx="3" fill="#8a96a3"/>
+        <g fill="#ffd84a"><rect x="28" y="118" width="18" height="24"/><rect x="54" y="100" width="18" height="42"/><rect x="80" y="86" width="18" height="56"/></g>
+        <rect x="106" y="72" width="18" height="70" fill="#101418"/>
+        <rect x="22" y="142" width="110" height="2" fill="#101418"/>
+        <g stroke="#2e9d57" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M26 166 l5 5 l9 -10"/><path d="M26 190 l5 5 l9 -10"/><path d="M26 214 l5 5 l9 -10"/></g>
+        <g fill="#8a96a3"><rect x="48" y="163" width="80" height="6" rx="3"/><rect x="48" y="187" width="64" height="6" rx="3"/><rect x="48" y="211" width="72" height="6" rx="3"/></g>
+      </g>
+      <!-- laptop -->
+      <g transform="translate(150 70)">
+        <rect x="20" y="0" width="330" height="214" rx="14" fill="url(#body)"/>
+        <rect x="32" y="12" width="306" height="190" rx="6" fill="url(#scr)"/>
+        <rect x="32" y="12" width="306" height="24" rx="6" fill="#ffd84a"/>
+        <rect x="44" y="20" width="44" height="8" rx="4" fill="#101418"/>
+        <g fill="#101418" opacity=".55"><rect x="230" y="21" width="22" height="6" rx="3"/><rect x="260" y="21" width="22" height="6" rx="3"/><rect x="290" y="21" width="34" height="6" rx="3"/></g>
+        <rect x="46" y="52" width="150" height="14" rx="4" fill="#101418"/>
+        <rect x="46" y="72" width="120" height="14" rx="4" fill="#101418"/>
+        <g fill="#8a96a3"><rect x="46" y="96" width="140" height="6" rx="3"/><rect x="46" y="108" width="120" height="6" rx="3"/></g>
+        <rect x="46" y="126" width="70" height="20" rx="6" fill="#101418"/>
+        <rect x="210" y="50" width="114" height="96" rx="8" fill="#ffd84a"/>
+        <circle cx="267" cy="92" r="24" fill="#fff" opacity=".8"/>
+        <path d="M243 146 l26-30 l18 18 l12-10 l25 22z" fill="#101418" opacity=".75"/>
+        <g fill="#e3e6ea"><rect x="46" y="160" width="86" height="30" rx="6"/><rect x="142" y="160" width="86" height="30" rx="6"/><rect x="238" y="160" width="86" height="30" rx="6"/></g>
+        <path d="M0 214 h370 l-14 22 h-342z" fill="#2a323c"/>
+        <rect x="150" y="214" width="70" height="7" rx="3" fill="#101418"/>
+      </g>
+      <!-- phone -->
+      <g transform="translate(430 120)">
+        <rect x="0" y="0" width="150" height="292" rx="26" fill="#101418"/>
+        <rect x="8" y="8" width="134" height="276" rx="20" fill="#e7eef5"/>
+        <rect x="8" y="8" width="134" height="40" rx="20" fill="#2a9de0"/>
+        <rect x="8" y="30" width="134" height="18" fill="#2a9de0"/>
+        <circle cx="30" cy="30" r="10" fill="#fff"/>
+        <rect x="46" y="24" width="54" height="7" rx="3" fill="#fff"/>
+        <rect x="46" y="35" width="34" height="5" rx="2" fill="#fff" opacity=".7"/>
+        <g class="bub"><rect x="18" y="62" width="96" height="40" rx="12" fill="#fff"/><rect x="28" y="72" width="70" height="6" rx="3" fill="#8a96a3"/><rect x="28" y="84" width="50" height="6" rx="3" fill="#8a96a3"/></g>
+        <g class="bub b2"><rect x="18" y="112" width="114" height="34" rx="9" fill="#fff"/><rect x="24" y="118" width="50" height="22" rx="6" fill="#2a9de0" opacity=".18"/><rect x="78" y="118" width="48" height="22" rx="6" fill="#2a9de0" opacity=".18"/><rect x="32" y="126" width="34" height="6" rx="3" fill="#1f7fc0"/><rect x="86" y="126" width="32" height="6" rx="3" fill="#1f7fc0"/></g>
+        <g class="bub b3"><rect x="50" y="158" width="82" height="34" rx="12" fill="#d4f0c4"/><rect x="60" y="168" width="52" height="6" rx="3" fill="#4d7a3a"/><path d="M114 180 l4 4 l8-9" stroke="#4d7a3a" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
+        <rect x="18" y="244" width="114" height="28" rx="14" fill="#fff"/>
+        <circle cx="118" cy="258" r="9" fill="#2a9de0"/>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section class="band" id="services">
+  <div class="wrap">
+    <h2 data-t="sH">Чем могу помочь</h2>
+    <p class="sub" data-t="sSub">Беру задачу целиком: от идеи и макета до запуска и поддержки. Код пишу сам, без посредников.</p>
+    <ul class="who" id="who"></ul>
+    <div class="grid" id="svc"></div>
+  </div>
+</section>
+
+<section class="band" id="extras" style="background:var(--card)">
+  <div class="wrap">
+    <h2 data-t="xH">Полезные дополнения для бизнеса в Сербии</h2>
+    <p class="sub" data-t="xSub">То, что экономит время и деньги именно здесь. Можно добавить к любому проекту или заказать отдельно.</p>
+    <div class="extras" id="extralist"></div>
+  </div>
+</section>
+
+<section class="band" id="prices">
+  <div class="wrap">
+    <h2 data-p="h">Пакеты и цены</h2>
+    <p class="sub" data-p="sub"></p>
+    <div class="tabs" role="tablist" id="ptabs"></div>
+    <div class="pk" id="pk"></div>
+    <div class="pl2">
+      <div><h3 data-p="addH"></h3><ul class="rows" id="padd"></ul></div>
+      <div><h3 data-p="supH"></h3><ul class="rows" id="psup"></ul></div>
+    </div>
+    <p class="fine" data-p="fine"></p>
+  </div>
+</section>
+
+<section class="band" style="background:var(--card)">
+  <div class="wrap split">
+    <div>
+      <h2 data-t="pH">Как мы работаем</h2>
+      <p class="sub" data-t="pSub">Без долгих переписок и технических слов.</p>
+      <ol class="steps" id="steps"></ol>
+    </div>
+    <div>
+      <h2 data-t="wH">Почему со мной удобно</h2>
+      <p class="sub" data-t="wSub">Опыт большой разработки, отношение как к своему проекту.</p>
+      <ul class="why" id="why"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="works">
+  <div class="wrap">
+    <h2 data-t="oH">Что я уже сделал</h2>
+    <p class="sub" data-t="oSub">Несколько своих проектов. Можно открыть и посмотреть вживую.</p>
+    <div class="works" id="worklist"></div>
+  </div>
+</section>
+
+<section class="contact band" id="contact">
+  <div class="wrap">
+    <div>
+      <h2 data-t="cH">Расскажите о задаче</h2>
+      <p data-t="cSub">Напишите пару строк о бизнесе и о том, что нужно. Отвечу и предложу решение и сроки.</p>
+    </div>
+    <div class="clist" id="clist"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span data-t="foot">Андрей · разработчик · Белград</span>
+    <span>RU · SR · EN</span>
+  </div>
+</footer>
+
+<script>
+{
+/* Contacts: only what Andrey approves. Fill e.g. {k:'Telegram',v:'@name',h:'https://t.me/name'} */
+const CONTACTS=[
+  {k:'Telegram',v:'@tarasula',h:'https://t.me/tarasula'},
+  {k:'Tel',v:'+381 65 342 5336',h:'tel:+381653425336'},
+  {k:'GitHub',v:'github.com/tarasula',h:'https://github.com/tarasula'}
+];
+
+const ICON={
+ web:'<svg viewBox="0 0 46 46"><rect x="3" y="7" width="40" height="30" rx="5" fill="#ffd84a"/><rect x="3" y="7" width="40" height="8" rx="4" fill="#101418"/><rect x="9" y="20" width="18" height="4" rx="2" fill="#101418"/><rect x="9" y="27" width="12" height="4" rx="2" fill="#101418"/><rect x="29" y="19" width="9" height="12" rx="2" fill="#fff"/></svg>',
+ bot:'<svg viewBox="0 0 46 46"><circle cx="23" cy="23" r="20" fill="#2a9de0"/><path d="M12 22 l20-8 l-4 18 l-6-5 l-3 4 v-6z" fill="#fff"/></svg>',
+ app:'<svg viewBox="0 0 46 46"><rect x="12" y="3" width="22" height="40" rx="5" fill="#101418"/><rect x="15" y="8" width="16" height="28" rx="2" fill="#ffd84a"/><rect x="18" y="12" width="10" height="4" rx="2" fill="#101418"/><rect x="18" y="20" width="10" height="10" rx="2" fill="#fff"/></svg>',
+ auto:'<svg viewBox="0 0 46 46"><rect x="3" y="5" width="16" height="14" rx="4" fill="#2a9de0"/><rect x="3" y="27" width="16" height="14" rx="4" fill="#ffd84a"/><rect x="27" y="14" width="16" height="18" rx="4" fill="#101418"/><path d="M19 12 h4 v11 h4 M19 34 h4 v-11" stroke="#101418" stroke-width="2.5" fill="none"/><path d="M31 23 l3 3 l6 -6" stroke="#ffd84a" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>'
+};
+
+const XI={
+ viber:'<svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#7360f2"/><path d="M13 12 q-2 3 2 9 q5 7 10 8 q3 0 3-2 l-3-3 q-2 1-3 0 q-4-3-5-6 q0-2 1-3 l-3-3z" fill="#fff"/></svg>',
+ qr:'<svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#101418"/><g fill="#ffd84a"><rect x="8" y="8" width="10" height="10"/><rect x="22" y="8" width="10" height="10"/><rect x="8" y="22" width="10" height="10"/><rect x="22" y="22" width="4" height="4"/><rect x="28" y="28" width="4" height="4"/><rect x="28" y="22" width="4" height="4"/><rect x="22" y="28" width="4" height="4"/></g><g fill="#101418"><rect x="11" y="11" width="4" height="4"/><rect x="25" y="11" width="4" height="4"/><rect x="11" y="25" width="4" height="4"/></g></svg>',
+ doc:'<svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#e3e6ea"/><rect x="11" y="7" width="18" height="26" rx="2" fill="#fff" stroke="#101418" stroke-width="2"/><rect x="15" y="12" width="10" height="2" fill="#101418"/><rect x="15" y="17" width="8" height="2" fill="#8a96a3"/><rect x="19" y="23" width="7" height="7" fill="#101418"/></svg>',
+ sef:'<svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#0c4da2"/><rect x="11" y="8" width="18" height="24" rx="2" fill="#fff"/><path d="M15 21 l4 4 l7-8" stroke="#0c4da2" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>',
+ pin:'<svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#d9efe0"/><path d="M20 32 q-9-10-9-16 a9 9 0 0 1 18 0 q0 6-9 16z" fill="#e2483d"/><circle cx="20" cy="16" r="3.5" fill="#fff"/></svg>',
+ lang:'<svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#ffd84a"/><circle cx="20" cy="20" r="11" fill="none" stroke="#101418" stroke-width="2"/><ellipse cx="20" cy="20" rx="5" ry="11" fill="none" stroke="#101418" stroke-width="2"/><path d="M9 20 h22" stroke="#101418" stroke-width="2"/></svg>',
+ ai:'<svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#101418"/><path d="M20 8 l3 9 l9 3 l-9 3 l-3 9 l-3-9 l-9-3 l9-3z" fill="#ffd84a"/></svg>',
+ star:'<svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#fff1c2"/><path d="M20 8 l3.5 7.5 l8 1 l-6 5.5 l1.5 8 l-7-4 l-7 4 l1.5-8 l-6-5.5 l8-1z" fill="#f2a900"/></svg>',
+ cart:'<svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#2a9de0"/><path d="M9 11 h4 l3 13 h12 l3-9 h-17" stroke="#fff" stroke-width="2.5" fill="none" stroke-linejoin="round"/><circle cx="17" cy="29" r="2" fill="#fff"/><circle cx="26" cy="29" r="2" fill="#fff"/></svg>'
+};
+
+const TH={
+ shop:'<svg viewBox="0 0 300 130" preserveAspectRatio="xMidYMid slice"><rect width="300" height="130" fill="#f3e6ea"/><rect x="40" y="18" width="220" height="112" rx="8" fill="#fff"/><rect x="40" y="18" width="220" height="16" rx="6" fill="#2b2024"/><rect x="56" y="48" width="90" height="10" rx="4" fill="#2b2024"/><rect x="56" y="64" width="70" height="6" rx="3" fill="#b89aa3"/><rect x="56" y="80" width="54" height="16" rx="5" fill="#c46b85"/><circle cx="210" cy="80" r="30" fill="#e8c3cf"/><path d="M196 62 q14 -10 28 0 q-6 40 -14 46 q-8 -6 -14 -46z" fill="#7a4b3a"/></svg>',
+ bot:'<svg viewBox="0 0 300 130" preserveAspectRatio="xMidYMid slice"><rect width="300" height="130" fill="#e2f1fb"/><rect x="110" y="10" width="80" height="140" rx="14" fill="#101418"/><rect x="115" y="16" width="70" height="130" rx="10" fill="#fff"/><rect x="115" y="16" width="70" height="18" rx="8" fill="#2a9de0"/><rect x="121" y="42" width="50" height="16" rx="6" fill="#e7eef5"/><g fill="#2a9de0" opacity=".25"><rect x="121" y="64" width="26" height="14" rx="4"/><rect x="151" y="64" width="26" height="14" rx="4"/><rect x="121" y="82" width="26" height="14" rx="4"/><rect x="151" y="82" width="26" height="14" rx="4"/></g><rect x="141" y="102" width="38" height="14" rx="6" fill="#d4f0c4"/></svg>',
+ chat:'<svg viewBox="0 0 300 130" preserveAspectRatio="xMidYMid slice"><rect width="300" height="130" fill="#e9eef4"/><rect x="30" y="16" width="70" height="114" fill="#fff"/><g fill="#d5dde6"><circle cx="46" cy="34" r="8"/><circle cx="46" cy="58" r="8"/><circle cx="46" cy="82" r="8"/></g><g fill="#c3ccd6"><rect x="58" y="30" width="34" height="6" rx="3"/><rect x="58" y="54" width="28" height="6" rx="3"/><rect x="58" y="78" width="32" height="6" rx="3"/></g><rect x="100" y="16" width="170" height="114" fill="#f6f8fa"/><rect x="112" y="30" width="80" height="18" rx="8" fill="#fff"/><rect x="176" y="56" width="82" height="18" rx="8" fill="#2a9de0"/><rect x="112" y="82" width="64" height="18" rx="8" fill="#fff"/></svg>',
+ game:'<svg viewBox="0 0 300 130" preserveAspectRatio="xMidYMid slice"><rect width="300" height="130" fill="#26301f"/><rect y="96" width="300" height="34" fill="#3b4a2c"/><g fill="#d9cf8a" opacity=".85"><rect x="20" y="20" width="60" height="76"/><rect x="120" y="20" width="60" height="76"/><rect x="220" y="20" width="60" height="76"/></g><g fill="#26301f" opacity=".6"><rect x="26" y="26" width="48" height="64"/><rect x="126" y="26" width="48" height="64"/><rect x="226" y="26" width="48" height="64"/></g><circle cx="150" cy="84" r="16" fill="#3a2a22"/><circle cx="144" cy="80" r="3" fill="#ffd84a"/><circle cx="156" cy="80" r="3" fill="#ffd84a"/></svg>',
+ demo:'<svg viewBox="0 0 300 130" preserveAspectRatio="xMidYMid slice"><rect width="300" height="130" fill="#fff6d1"/><g><rect x="30" y="30" width="80" height="80" rx="6" fill="#fff" stroke="#e3d9a8"/><rect x="110" y="20" width="80" height="90" rx="6" fill="#fff" stroke="#e3d9a8"/><rect x="190" y="30" width="80" height="80" rx="6" fill="#fff" stroke="#e3d9a8"/></g><rect x="110" y="20" width="80" height="14" rx="5" fill="#ffd84a"/><g fill="#101418"><rect x="120" y="44" width="50" height="7" rx="3"/><rect x="40" y="44" width="40" height="6" rx="3" opacity=".4"/><rect x="200" y="44" width="40" height="6" rx="3" opacity=".4"/></g><rect x="120" y="58" width="60" height="30" rx="4" fill="#ffd84a" opacity=".6"/></svg>'
+};
+
+const T={
+ru:{name:'Андрей',navServices:'Услуги',navWorks:'Работы',navContact:'Контакты',
+ h1:'Сайты, Telegram-боты и автоматизация для вашего бизнеса',
+ lead:'Я программист с 12 годами опыта. Делаю сайты и ботов для записи и заказов, автоматизирую заявки и отчёты, чтобы у вас оставалось больше времени на клиентов. Для небольших компаний в Белграде и не только.',
+ ctaMain:'Обсудить задачу',ctaWorks:'Посмотреть работы',
+ f1n:'12 лет',f1:'в разработке',f2n:'RU · EN',f2:'общаемся на вашем языке',f3n:'Белград',f3:'можно встретиться',
+ sH:'Чем могу помочь',sSub:'Беру задачу целиком: от идеи и макета до запуска и поддержки. Код пишу сам, без посредников.',
+ svc:[
+  ['web','Сайт для бизнеса','Визитка, лендинг или сайт с каталогом. Быстрый, удобный с телефона и заметный в поиске Google.',['Версии на нескольких языках','Форма заявки, карта, ссылки на Instagram и Telegram','Свой домен и хостинг']],
+  ['bot','Telegram-бот','Бот, который сам принимает записи, заказы и вопросы клиентов, пока вы работаете.',['Онлайн-запись и напоминания','Приём заказов и оплаты','Уведомления вам в Telegram']],
+  ['auto','Автоматизация рутины','Заявки с сайта, Instagram и Telegram попадают в одно место, клиенты сами получают напоминания, а вы видите итоги дня.',['Все заявки в одной таблице','Напоминания клиентам о записи','Отчёт о записях и продажах в Telegram']],
+  ['app','Веб-приложение и CRM','База клиентов, история заказов, личный кабинет или удобный инструмент для команды вместо таблиц.',['Работает на телефоне и компьютере','Доступы для сотрудников','Связь с Google Таблицами и Telegram']]
+ ],
+ navExtras:'Фишки',xH:'Полезные дополнения для бизнеса в Сербии',xSub:'То, что экономит время и деньги именно здесь. Можно добавить к любому проекту или заказать отдельно.',
+ who:['Салоны красоты и мастера', 'Репетиторы и школы', 'Кафе и доставка еды', 'Магазины в Instagram', 'Услуги на дому и ремонт', 'Те, кто только открыл ИП'],
+ ex:[['viber', 'Боты и рассылки в Viber', 'Сербы чаще пишут в Viber, русскоязычные клиенты в Telegram. Подключу оба, заявки придут вам в одно место.'], ['qr', 'Оплата по IPS QR-коду', 'Клиент сканирует код в приложении своего банка, деньги приходят сразу. Без терминала и комиссий за карты.'], ['doc', 'Счета в один клик', 'Счёт или профактура на сербском с QR-кодом для оплаты, в PDF, сразу клиенту в Viber или на почту.'], ['sef', 'Связь с eFaktura (SEF)', 'Счета уходят в государственную систему электронных счетов прямо из вашей программы, без ручного ввода.'], ['pin', 'Google Карты и поиск', 'Профиль компании, отзывы и страницы сайта под запросы вроде «manikir Novi Beograd» или «маникюр Белград».'], ['lang', 'Сайт на трёх языках', 'Русский, сербский латиницей и английский. Клиент сам выбирает язык, поиск видит все версии.'], ['ai', 'AI-помощник для клиентов', 'Отвечает на частые вопросы о ценах, адресе и времени работы круглые сутки, а сложное передаёт вам.'], ['star', 'Повторные визиты и отзывы', 'Бот через нужное время предлагает записаться снова и просит оставить отзыв в Google.'], ['cart', 'Каталог с заказом', 'Витрина товаров или меню с корзиной. Заказ приходит в Telegram или Viber, оплата по QR или при получении.']],
+ pH:'Как мы работаем',pSub:'Без долгих переписок и технических слов.',
+ steps:[['Знакомство','Созваниваемся или встречаемся, вы рассказываете о бизнесе и задаче.'],['Предложение','Описываю решение, сроки и стоимость. Всё понятно до старта.'],['Первая версия','Показываю рабочий результат как можно раньше, правим вместе.'],['Запуск','Выкладываю, подключаю домен, учу пользоваться.'],['Поддержка','Остаюсь на связи: доработки, вопросы, новые идеи.']],
+ wH:'Почему со мной удобно',wSub:'Опыт большой разработки, отношение как к своему проекту.',
+ why:[['12 лет в разработке','Строил серверные системы для банков и международных IT-компаний. Ваш проект будет сделан так же надёжно.'],['Делаю сам, от начала до конца','Вы общаетесь напрямую с тем, кто пишет код. Ничего не теряется по дороге.'],['Понятно и по-человечески','Объясню простыми словами, что делаю и зачем. Говорю по-русски и по-английски.'],['Живу в Белграде','Знаю, как здесь ищут услуги, и могу встретиться лично.']],
+ oH:'Что я уже сделал',oSub:'Несколько своих проектов. Можно открыть и посмотреть вживую.',
+ works:[['shop','Сайт салона наращивания волос','Сайт для мастера в Белграде: услуги, фото работ, контакты. Версии на сербском и русском, настройка поиска Google.','Сайт · SEO','https://butique-hair.com','butique-hair.com'],
+  ['bot','Бот записи для салонов красоты','Telegram-бот для записи к мастерам маникюра и парикмахерам: выбор услуги, даты и времени, напоминания.','Telegram-бот',null],
+  ['chat','Мессенджер в стиле Telegram','Веб-мессенджер с чатами, каналами и голосовыми сообщениями на облачной базе данных.','Веб-приложение','https://tarasula.github.io/messanger/','tarasula.github.io/messanger'],
+  ['demo','Генератор демо-сайтов','Система, которая по данным о бизнесе собирает готовый демо-сайт.','Автоматизация',null],
+  ['game','Арена 3D','Королевская битва на 100 игроков прямо в браузере: прыжок с автобуса, оружие, машины. Работает на компьютере и телефоне.','Игра · 3D','https://tarasula.github.io/arena-3d/','tarasula.github.io/arena-3d']],
+ open:'Открыть сайт',tel:'Телефон',
+ cH:'Расскажите о задаче',cSub:'Напишите пару строк о бизнесе и о том, что нужно. Отвечу и предложу решение и сроки.',
+ cNote:'Превью: здесь появятся Telegram, почта или телефон, которые ты выберешь.',
+ foot:'Андрей · разработчик · Белград'},
+sr:{name:'Andrey',navServices:'Usluge',navWorks:'Radovi',navContact:'Kontakt',
+ h1:'Sajtovi, Telegram botovi i automatizacija za vaš biznis',
+ lead:'Programer sam sa 12 godina iskustva. Pravim sajtove i botove za zakazivanje i porudžbine, automatizujem upite i izveštaje, da vam ostane više vremena za klijente. Za male firme u Beogradu i šire.',
+ ctaMain:'Razgovarajmo o zadatku',ctaWorks:'Pogledajte radove',
+ f1n:'12 godina',f1:'u razvoju softvera',f2n:'RU · EN',f2:'komuniciramo na vašem jeziku',f3n:'Beograd',f3:'možemo se sresti',
+ sH:'Kako mogu da pomognem',sSub:'Preuzimam ceo posao: od ideje i dizajna do pokretanja i podrške. Kod pišem sam, bez posrednika.',
+ svc:[
+  ['web','Sajt za biznis','Vizit karta, landing stranica ili sajt sa katalogom. Brz, prilagođen telefonu i vidljiv na Google pretrazi.',['Verzije na više jezika','Forma za upit, mapa, linkovi ka Instagramu i Telegramu','Sopstveni domen i hosting']],
+  ['bot','Telegram bot','Bot koji sam prima zakazivanja, porudžbine i pitanja klijenata dok vi radite.',['Online zakazivanje i podsetnici','Prijem porudžbina i plaćanja','Obaveštenja vama na Telegram']],
+  ['auto','Automatizacija rutine','Upiti sa sajta, Instagrama i Telegrama stižu na jedno mesto, klijenti sami dobijaju podsetnike, a vi vidite rezultate dana.',['Svi upiti u jednoj tabeli','Podsetnici klijentima za termin','Izveštaj o terminima i prodaji na Telegramu']],
+  ['app','Veb aplikacija i CRM','Baza klijenata, istorija porudžbina, korisnički nalog ili praktičan alat za tim umesto tabela.',['Radi na telefonu i računaru','Pristup za zaposlene','Povezano sa Google tabelama i Telegramom']]
+ ],
+ navExtras:'Dodaci',xH:'Korisni dodaci za biznis u Srbiji',xSub:'Ono što štedi vreme i novac baš ovde. Može uz bilo koji projekat ili posebno.',
+ who:['Saloni lepote i majstori', 'Časovi i škole', 'Kafići i dostava hrane', 'Prodavnice na Instagramu', 'Usluge na kućnoj adresi', 'Novi preduzetnici'],
+ ex:[['viber', 'Botovi i poruke na Viberu', 'Klijenti u Srbiji češće pišu na Viber, ruskojezični na Telegram. Povezujem oba, a upiti stižu na jedno mesto.'], ['qr', 'Plaćanje IPS QR kodom', 'Klijent skenira kod u aplikaciji svoje banke i novac stiže odmah. Bez POS terminala i provizija za kartice.'], ['doc', 'Računi jednim klikom', 'Račun ili profaktura sa QR kodom za plaćanje, u PDF-u, odmah klijentu na Viber ili mejl.'], ['sef', 'Povezivanje sa SEF-om', 'Računi odlaze u Sistem elektronskih faktura direktno iz vašeg programa, bez ručnog unosa.'], ['pin', 'Google mape i pretraga', 'Profil firme, recenzije i stranice sajta za pretrage kao što je „manikir Novi Beograd”.'], ['lang', 'Sajt na tri jezika', 'Srpski latinicom, ruski i engleski. Klijent bira jezik, a pretraga vidi sve verzije.'], ['ai', 'AI asistent za klijente', 'Odgovara na česta pitanja o cenama, adresi i radnom vremenu 24 sata, a složenija prosleđuje vama.'], ['star', 'Ponovne posete i recenzije', 'Bot posle određenog vremena nudi novi termin i moli za recenziju na Google-u.'], ['cart', 'Katalog sa porudžbinom', 'Izlog proizvoda ili meni sa korpom. Porudžbina stiže na Telegram ili Viber, plaćanje QR kodom ili pri preuzimanju.']],
+ pH:'Kako radimo',pSub:'Bez dugih prepiski i tehničkih izraza.',
+ steps:[['Upoznavanje','Čujemo se ili vidimo, vi mi pričate o biznisu i zadatku.'],['Ponuda','Opišem rešenje, rokove i cenu. Sve je jasno pre početka.'],['Prva verzija','Pokazujem rezultat što ranije, ispravljamo zajedno.'],['Pokretanje','Postavljam sajt, povezujem domen, pokazujem kako se koristi.'],['Podrška','Ostajem dostupan: izmene, pitanja, nove ideje.']],
+ wH:'Zašto je lako raditi sa mnom',wSub:'Iskustvo iz velikih projekata, a pristup kao prema svom projektu.',
+ why:[['12 godina u razvoju','Pravio sam serverske sisteme za banke i međunarodne IT kompanije. Vaš projekat biće urađen jednako pouzdano.'],['Radim sam, od početka do kraja','Razgovarate direktno sa onim ko piše kod. Ništa se ne gubi usput.'],['Jasno i ljudski','Objasnim jednostavnim rečima šta radim i zašto. Govorim ruski i engleski.'],['Živim u Beogradu','Znam kako se ovde traže usluge i mogu da se vidimo uživo.']],
+ oH:'Šta sam već uradio',oSub:'Nekoliko mojih projekata. Možete ih otvoriti i pogledati.',
+ works:[['shop','Sajt salona za nadogradnju kose','Sajt za majstoricu u Beogradu: usluge, fotografije radova, kontakt. Verzije na srpskom i ruskom, Google SEO.','Sajt · SEO','https://butique-hair.com','butique-hair.com'],
+  ['bot','Bot za zakazivanje u salonima lepote','Telegram bot za zakazivanje kod manikirki i frizera: izbor usluge, datuma i vremena, podsetnici.','Telegram bot',null],
+  ['chat','Mesindžer u stilu Telegrama','Veb mesindžer sa četovima, kanalima i glasovnim porukama na cloud bazi podataka.','Veb aplikacija','https://tarasula.github.io/messanger/','tarasula.github.io/messanger'],
+  ['demo','Generator demo sajtova','Sistem koji od podataka o firmi sklopi gotov demo sajt.','Automatizacija',null],
+  ['game','Arena 3D','Battle royale za 100 igrača u pregledaču: skok iz autobusa, oružje, automobili. Radi na računaru i telefonu.','Igra · 3D','https://tarasula.github.io/arena-3d/','tarasula.github.io/arena-3d']],
+ open:'Otvori sajt',tel:'Telefon',
+ cH:'Opišite zadatak',cSub:'Napišite par redova o biznisu i šta vam treba. Odgovoriću sa predlogom rešenja i rokova.',
+ cNote:'Pregled: ovde će biti Telegram, imejl ili telefon koje izabereš.',
+ foot:'Andrey · programer · Beograd'},
+en:{name:'Andrey',navServices:'Services',navWorks:'Work',navContact:'Contact',
+ h1:'Websites, Telegram bots and automation for your business',
+ lead:'I am a software developer with 12 years of experience. I build websites and booking and ordering bots, and automate enquiries and reports so you have more time for your customers. For small businesses in Belgrade and beyond.',
+ ctaMain:'Discuss your project',ctaWorks:'See my work',
+ f1n:'12 years',f1:'in software',f2n:'RU · EN',f2:'we speak your language',f3n:'Belgrade',f3:'happy to meet in person',
+ sH:'How I can help',sSub:'I take the whole job: from idea and design to launch and support. I write the code myself, no middlemen.',
+ svc:[
+  ['web','Business website','A one-page site, landing page or catalogue. Fast, easy to use on a phone and easy to find on Google.',['Several language versions','Enquiry form, map, Instagram and Telegram links','Your own domain and hosting']],
+  ['bot','Telegram bot','A bot that takes bookings, orders and customer questions while you work.',['Online booking and reminders','Orders and payments','Notifications to your Telegram']],
+  ['auto','Routine automation','Enquiries from your site, Instagram and Telegram land in one place, customers get reminders on their own, and you see the day at a glance.',['Every enquiry in one sheet','Booking reminders for customers','A daily bookings and sales report in Telegram']],
+  ['app','Web app and CRM','A customer base, order history, client accounts or a handy team tool instead of spreadsheets.',['Works on phone and computer','Access for your staff','Connected to Google Sheets and Telegram']]
+ ],
+ navExtras:'Extras',xH:'Useful extras for business in Serbia',xSub:'Things that save time and money here in particular. Add them to any project or order them on their own.',
+ who:['Beauty salons and artists', 'Tutors and schools', 'Cafes and food delivery', 'Instagram shops', 'Home services and repairs', 'New sole traders'],
+ ex:[['viber', 'Viber bots and messages', 'Serbian customers mostly use Viber, Russian speakers use Telegram. I connect both, and every enquiry lands in one place.'], ['qr', 'IPS QR payments', 'The customer scans a code in their bank app and the money arrives instantly. No card terminal, no card fees.'], ['doc', 'One-click invoices', 'An invoice or pro forma in Serbian with a payment QR code, as a PDF, sent straight to the customer by Viber or email.'], ['sef', 'eFaktura (SEF) link', 'Invoices go into the state e-invoicing system straight from your software, with no retyping.'], ['pin', 'Google Maps and search', 'Your business profile, reviews and site pages for searches like "manikir Novi Beograd".'], ['lang', 'A site in three languages', 'Serbian in Latin script, Russian and English. Visitors choose, and search engines see every version.'], ['ai', 'AI assistant for customers', 'Answers common questions about prices, address and hours around the clock, and passes harder ones to you.'], ['star', 'Repeat visits and reviews', 'A bot offers the next booking at the right time and asks for a Google review.'], ['cart', 'Catalogue with ordering', 'A product showcase or menu with a cart. Orders arrive in Telegram or Viber, paid by QR or on delivery.']],
+ pH:'How we work',pSub:'No long email threads, no jargon.',
+ steps:[['Intro','We call or meet, and you tell me about the business and the task.'],['Proposal','I describe the solution, timeline and cost. Everything is clear before we start.'],['First version','You see a working result early, and we refine it together.'],['Launch','I put it live, connect the domain and show you how to use it.'],['Support','I stay in touch for changes, questions and new ideas.']],
+ wH:'Why work with me',wSub:'Big-system experience, with the care of a personal project.',
+ why:[['12 years in software','I built back-end systems for banks and international software companies. Your project gets the same reliability.'],['One person, start to finish','You talk directly to the person who writes the code. Nothing gets lost along the way.'],['Clear and human','I explain in plain words what I do and why. I speak Russian and English.'],['Based in Belgrade','I know how people here look for services, and we can meet in person.']],
+ oH:'What I have built',oSub:'A few of my own projects. Open them and see for yourself.',
+ works:[['shop','Hair extension studio website','A site for a Belgrade hair-extension artist: services, photos, contacts. Serbian and Russian versions, Google SEO.','Website · SEO','https://butique-hair.com','butique-hair.com'],
+  ['bot','Booking bot for beauty salons','A Telegram bot for booking nail artists and hairdressers: pick a service, date and time, get reminders.','Telegram bot',null],
+  ['chat','Telegram-style messenger','A web messenger with chats, channels and voice messages on a cloud database.','Web app','https://tarasula.github.io/messanger/','tarasula.github.io/messanger'],
+  ['demo','Demo website generator','A system that turns business details into a ready demo site.','Automation',null],
+  ['game','Arena 3D','A 100-player battle royale right in the browser: jump from a bus, grab weapons, drive cars. Works on computer and phone.','Game · 3D','https://tarasula.github.io/arena-3d/','tarasula.github.io/arena-3d']],
+ open:'Open site',tel:'Phone',
+ cH:'Tell me about your project',cSub:'Write a couple of lines about your business and what you need. I will reply with a solution and timeline.',
+ cNote:'Preview: the Telegram, email or phone you choose will appear here.',
+ foot:'Andrey · developer · Belgrade'}
+};
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const P={"ru": {"nav": "Цены", "h": "Пакеты и цены", "sub": "Цены в евро за проект. Точную сумму назову после короткого разговора о задаче.", "tabs": ["Сайт", "Telegram-бот", "Автоматизация", "Приложение и CRM"], "term": "Срок", "pk": [[["Старт", "Визитка или лендинг на одном языке: услуги, цены, фото, форма заявки с уведомлением в Telegram, карта, соцсети, домен и SSL.", "5–7 дней", "€250"], ["Бизнес", "До 6 страниц на 2–3 языках, базовое SEO под Google, профиль в Google Картах, галерея и прайс, статистика посещений.", "2–3 недели", "€490"], ["Каталог", "Всё из «Бизнес» и каталог или меню до 100 позиций с корзиной. Заказ приходит в Telegram или Viber, оплата по IPS QR или при получении, админка для цен и товаров.", "3–5 недель", "€850"]], [["Заявки", "Меню, ответы на частые вопросы, анкета. Заявка приходит вам в Telegram и в Google Таблицу.", "3–5 дней", "€150"], ["Запись", "Выбор услуги и мастера, свободные слоты, напоминания клиенту, перенос и отмена, панель для вас и мастеров.", "1–2 недели", "€390"], ["Под ключ", "Каталог и корзина, оплата по IPS QR, рассылки клиентам, статистика и тот же бот в Viber.", "3–4 недели", "от €700"]], [["Одна связка", "Заявки с сайта, из Telegram или формы попадают в одну Google Таблицу, а вам приходит уведомление.", "2–3 дня", "€120"], ["Рутина", "Все заявки в одном месте, напоминания клиентам о записи и отчёт за день в Telegram.", "1–2 недели", "€320"], ["Счета и клиенты", "Всё из «Рутина», а ещё счета и профактуры на сербском с QR-кодом в PDF, отправка в Viber или на почту, приглашение на повторный визит и просьба об отзыве.", "2–4 недели", "от €650"]], [["Первая версия", "База клиентов и история заказов или записей, вход для сотрудников, работает на телефоне и компьютере.", "3–4 недели", "от €1 000"], ["Бизнес", "Всё из первой версии, а ещё задачи, расписание, отчёты, связь с Telegram и Google Таблицами, до 5 ролей.", "5–8 недель", "от €2 000"], ["По оценке", "Личный кабинет клиента и сложные интеграции: банк, eFaktura, учётная программа.", "после созвона", "от €3 500"]]], "addH": "Дополнения к любому проекту", "add": [["Ещё один язык сайта", "€70"], ["Профиль в Google Картах и отзывы", "€70"], ["Бот в Viber вдобавок к Telegram", "€170"], ["IPS QR-код на счёте или странице", "€90"], ["Свой IPS QR-код на каждый заказ", "€170"], ["Счета и профактуры с QR в PDF", "€130"], ["Связь с eFaktura (SEF)", "от €250"], ["AI-помощник для частых вопросов", "€200"], ["Повторные визиты и просьба об отзыве", "€130"], ["Доработки вне пакета", "€30 в час"]], "supH": "Поддержка после запуска, по желанию", "sup": [["Базовая", "Слежу за доменом, хостингом и ботом, резервные копии, обновления, до 1 часа правок.", "€25 в месяц"], ["Стандарт", "До 3 часов правок, ответ в течение рабочего дня, небольшие улучшения.", "€49 в месяц"], ["Рост", "До 6 часов, отчёт по посещениям и заявкам раз в месяц, работа над поиском Google.", "€89 в месяц"]], "fine": "Оплата: 50% до старта и 50% после запуска. Для проектов от €1 000: 40% до старта, 40% после первой версии, 20% после запуска. Домен и хостинг оформляются на вас и оплачиваются отдельно, обычно €15–50 в год. Сервис ИИ для AI-помощника оплачивается отдельно, обычно несколько евро в месяц. Почасовая ставка для больших проектов €30."}, "sr": {"nav": "Cene", "h": "Paketi i cene", "sub": "Cene su u evrima po projektu. Tačan iznos kažem posle kratkog razgovora o zadatku.", "tabs": ["Sajt", "Telegram bot", "Automatizacija", "Aplikacija i CRM"], "term": "Rok", "pk": [[["Start", "Vizit karta ili landing na jednom jeziku: usluge, cene, fotografije, forma za upit sa obaveštenjem na Telegram, mapa, društvene mreže, domen i SSL.", "5–7 dana", "€250"], ["Biznis", "Do 6 stranica na 2–3 jezika, osnovni SEO za Google, profil na Google mapama, galerija i cenovnik, statistika poseta.", "2–3 nedelje", "€490"], ["Katalog", "Sve iz paketa Biznis i katalog ili meni do 100 stavki sa korpom. Porudžbina stiže na Telegram ili Viber, plaćanje IPS QR kodom ili pri preuzimanju, admin panel za cene i proizvode.", "3–5 nedelja", "€850"]], [["Upiti", "Meni, odgovori na česta pitanja, upitnik. Upit stiže vama na Telegram i u Google tabelu.", "3–5 dana", "€150"], ["Zakazivanje", "Izbor usluge i majstora, slobodni termini, podsetnici klijentu, pomeranje i otkazivanje, panel za vas i majstore.", "1–2 nedelje", "€390"], ["Ključ u ruke", "Katalog i korpa, plaćanje IPS QR kodom, poruke klijentima, statistika i isti bot na Viberu.", "3–4 nedelje", "od €700"]], [["Jedna veza", "Upiti sa sajta, Telegrama ili forme stižu u jednu Google tabelu, a vi dobijate obaveštenje.", "2–3 dana", "€120"], ["Rutina", "Svi upiti na jednom mestu, podsetnici klijentima za termin i dnevni izveštaj na Telegramu.", "1–2 nedelje", "€320"], ["Računi i klijenti", "Sve iz paketa Rutina, plus računi i profakture sa QR kodom u PDF-u, slanje na Viber ili mejl, poziv na ponovnu posetu i molba za recenziju.", "2–4 nedelje", "od €650"]], [["Prva verzija", "Baza klijenata i istorija porudžbina ili termina, prijava za zaposlene, radi na telefonu i računaru.", "3–4 nedelje", "od €1.000"], ["Biznis", "Sve iz prve verzije, plus zadaci, raspored, izveštaji, veza sa Telegramom i Google tabelama, do 5 uloga.", "5–8 nedelja", "od €2.000"], ["Po proceni", "Korisnički nalog za klijente i složene integracije: banka, eFaktura, knjigovodstveni program.", "posle razgovora", "od €3.500"]]], "addH": "Dodaci uz bilo koji projekat", "add": [["Još jedan jezik sajta", "€70"], ["Profil na Google mapama i recenzije", "€70"], ["Bot na Viberu uz Telegram", "€170"], ["IPS QR kod na računu ili stranici", "€90"], ["Poseban IPS QR kod za svaku porudžbinu", "€170"], ["Računi i profakture sa QR kodom u PDF-u", "€130"], ["Povezivanje sa SEF-om (eFaktura)", "od €250"], ["AI asistent za česta pitanja", "€200"], ["Ponovne posete i molba za recenziju", "€130"], ["Izmene van paketa", "€30 po satu"]], "supH": "Podrška posle pokretanja, po želji", "sup": [["Osnovna", "Pratim domen, hosting i bota, rezervne kopije, ažuriranja, do 1 sata izmena.", "€25 mesečno"], ["Standard", "Do 3 sata izmena, odgovor u toku radnog dana, manja poboljšanja.", "€49 mesečno"], ["Rast", "Do 6 sati, mesečni izveštaj o posetama i upitima, rad na Google pretrazi.", "€89 mesečno"]], "fine": "Plaćanje: 50% pre početka i 50% posle pokretanja. Za projekte od €1.000: 40% pre početka, 40% posle prve verzije, 20% posle pokretanja. Domen i hosting se registruju na vas i plaćaju posebno, obično €15–50 godišnje. AI servis za asistenta plaća se posebno, obično nekoliko evra mesečno. Satnica za veće projekte je €30."}, "en": {"nav": "Prices", "h": "Packages and prices", "sub": "Prices are in euros per project. I give an exact quote after a short chat about the task.", "tabs": ["Website", "Telegram bot", "Automation", "App and CRM"], "term": "Time", "pk": [[["Start", "A one-page or landing site in one language: services, prices, photos, an enquiry form with a Telegram alert, map, social links, domain and SSL.", "5–7 days", "€250"], ["Business", "Up to 6 pages in 2–3 languages, basic Google SEO, a Google Maps profile, gallery and price list, visitor stats.", "2–3 weeks", "€490"], ["Catalogue", "Everything in Business plus a catalogue or menu of up to 100 items with a cart. Orders arrive in Telegram or Viber, paid by IPS QR or on delivery, with an admin panel for prices and products.", "3–5 weeks", "€850"]], [["Enquiries", "Menu, answers to common questions, a short form. Enquiries go to your Telegram and a Google Sheet.", "3–5 days", "€150"], ["Booking", "Pick a service and staff member, free slots, customer reminders, rescheduling and cancelling, a panel for you and your staff.", "1–2 weeks", "€390"], ["Full package", "Catalogue and cart, IPS QR payments, customer broadcasts, stats and the same bot in Viber.", "3–4 weeks", "from €700"]], [["One link", "Enquiries from your site, Telegram or a form land in one Google Sheet, and you get an alert.", "2–3 days", "€120"], ["Routine", "Every enquiry in one place, booking reminders for customers and a daily report in Telegram.", "1–2 weeks", "€320"], ["Invoices and customers", "Everything in Routine, plus invoices and pro formas in Serbian with a QR code as PDF, sent by Viber or email, repeat-visit invitations and review requests.", "2–4 weeks", "from €650"]], [["First version", "Customer base and order or booking history, staff log-in, works on phone and computer.", "3–4 weeks", "from €1,000"], ["Business", "Everything in the first version, plus tasks, schedules, reports, Telegram and Google Sheets links, up to 5 roles.", "5–8 weeks", "from €2,000"], ["Custom quote", "Customer accounts and complex integrations: bank, eFaktura, accounting software.", "after a call", "from €3,500"]]], "addH": "Extras for any project", "add": [["Another site language", "€70"], ["Google Maps profile and reviews", "€70"], ["Viber bot on top of Telegram", "€170"], ["IPS QR code on an invoice or page", "€90"], ["A unique IPS QR code per order", "€170"], ["Invoices and pro formas with QR as PDF", "€130"], ["eFaktura (SEF) link", "from €250"], ["AI assistant for common questions", "€200"], ["Repeat visits and review requests", "€130"], ["Changes outside a package", "€30 an hour"]], "supH": "Support after launch, optional", "sup": [["Basic", "I watch the domain, hosting and bot, backups, updates, up to 1 hour of changes.", "€25 a month"], ["Standard", "Up to 3 hours of changes, reply within a working day, small improvements.", "€49 a month"], ["Growth", "Up to 6 hours, a monthly report on visits and enquiries, work on Google search.", "€89 a month"]], "fine": "Payment: 50% before the start and 50% after launch. For projects from €1,000: 40% before the start, 40% after the first version, 20% after launch. The domain and hosting are registered to you and paid separately, usually €15–50 a year. The AI service for the assistant is paid separately, usually a few euros a month. The hourly rate for larger projects is €30."}};
+let ptab=0,curL='ru';
+const renderP=()=>{
+ const q=P[curL];
+ document.querySelectorAll('[data-p]').forEach(e=>{const v=q[e.dataset.p];if(v!=null)e.textContent=v});
+ document.getElementById('ptabs').innerHTML=q.tabs.map((x,i)=>`<button role="tab" id="pt${i}" aria-selected="${i===ptab}" data-i="${i}">${esc(x)}</button>`).join('');
+ document.getElementById('pk').innerHTML=q.pk[ptab].map(([n,d,tm,pr],i)=>`<article class="pkc${i===1?' mid':''}"><h3>${esc(n)}</h3><div class="pr">${esc(pr)}</div><p>${esc(d)}</p><div class="tm">${esc(q.term)}: ${esc(tm)}</div></article>`).join('');
+ document.getElementById('padd').innerHTML=q.add.map(([n,pr])=>`<li><div>${esc(n)}</div><b>${esc(pr)}</b></li>`).join('');
+ document.getElementById('psup').innerHTML=q.sup.map(([n,d,pr])=>`<li><div>${esc(n)}<span>${esc(d)}</span></div><b>${esc(pr)}</b></li>`).join('');
+};
+document.getElementById('ptabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ptab=+b.dataset.i;renderP()});
+
+const render=l=>{
+ curL=l;renderP();
+ const t=T[l];
+ document.documentElement.lang=l;
+ document.querySelectorAll('[data-t]').forEach(e=>{const v=t[e.dataset.t];if(v!=null)e.textContent=v});
+ document.getElementById('svc').innerHTML=t.svc.map(([i,h,p,li])=>`<article class="svc">${ICON[i]}<h3>${esc(h)}</h3><p>${esc(p)}</p><ul>${li.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></article>`).join('');
+ document.getElementById('who').innerHTML=t.who.map(x=>`<li>${esc(x)}</li>`).join('');
+ document.getElementById('extralist').innerHTML=t.ex.map(([i,h,p])=>`<div class="ex">${XI[i]}<b>${esc(h)}</b><span>${esc(p)}</span></div>`).join('');
+ document.getElementById('steps').innerHTML=t.steps.map(([b,s])=>`<li><b>${esc(b)}</b><span>${esc(s)}</span></li>`).join('');
+ document.getElementById('why').innerHTML=t.why.map(([b,s])=>`<li><b>${esc(b)}</b><span>${esc(s)}</span></li>`).join('');
+ document.getElementById('worklist').innerHTML=t.works.map(([th,h,p,tag,url,label])=>`<article class="work"><div class="thumb">${TH[th]}</div><div class="in"><h3>${esc(h)}</h3><p>${esc(p)}</p>${url?`<a class="go" href="${esc(url)}" target="_blank" rel="noopener">${esc(t.open)}: ${esc(label)}</a>`:''}<div class="tag">${esc(tag)}</div></div></article>`).join('');
+ const hasDirect=CONTACTS.some(c=>c.k!=='GitHub');
+ document.getElementById('clist').innerHTML=CONTACTS.map(c=>`<a class="btn ${c.k==='GitHub'&&hasDirect?'ghost':'main'}" href="${esc(c.h)}"${c.k==='Tel'?'':' target="_blank" rel="noopener"'}><span>${esc(c.k==='Tel'?t.tel:c.k)}</span><small>${esc(c.v)}</small></a>`).join('')+(hasDirect?'':`<div class="note">${esc(t.cNote)}</div>`);
+ document.querySelectorAll('.lang a').forEach(b=>{if(b.dataset.l===l)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+};
+
+
+const start=T[document.documentElement.lang]?document.documentElement.lang:'ru';
+render(start);
+}
+</script>
+</body>
+</html>
